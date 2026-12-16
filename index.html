@@ -136,7 +136,7 @@ async function carrega(primeira){
 }
 function montaLojas(){
   let s='';try{s=localStorage.getItem('loja')||''}catch(e){}
-  $('loja').innerHTML='<option value="">Escolha a loja</option>'+D.lojas.map(l=>`<option value="${l.n}">${l.n} · ${tit(l.nome)}</option>`).join('');
+  $('loja').innerHTML='<option value="">Escolha a loja</option>'+D.lojas.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{numeric:true})).map(l=>`<option value="${l.n}">${tit(l.nome)} · ${l.n}</option>`).join('');
   if(D.est[s])$('loja').value=s;loja=$('loja').value;filtra();
 }
 function chips(base){
