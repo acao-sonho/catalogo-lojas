@@ -127,6 +127,7 @@ async function carrega(primeira){
     if(v.hash===VER)return;
     if(!Object.keys(PR).length)PR=await fetch('precos.json?'+v.hash).then(r=>r.json()).catch(()=>({}));
     const [d,f]=await Promise.all([fetch('estoque.json?'+v.hash,{cache:'no-store'}).then(r=>r.json()),primeira||!Object.keys(FO).length?fetch('fotos.json?'+v.hash).then(r=>r.json()).catch(()=>({})):Promise.resolve(FO)]);
+    for(const l of d.lojas)l.nome=({'097':'CENTRO ALFÂNDEGA','032':'CENTRO'})[l.n]||l.nome; /* 16/12 (Ramon): mesmos nomes do Catálogo de Natal */
     D=d;FO=f;VER=v.hash;setTimeout(mostraC,0);
     for(const k in D.prod){const p=D.prod[k];p.g=grupoDe(p[3]);p.n=nomeDe(p);p.b=sem(p.n+' '+p[2]+' '+p[0]+' '+k+' '+p[1])}
     $('quando').textContent='Estoque atualizado em '+D.quando.replace(/:\d\d$/,'')+' · confere sozinho a cada 10 min';
